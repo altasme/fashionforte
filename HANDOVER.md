@@ -22,7 +22,7 @@
   - PH-04: milestones use a typographic panel where there is no photo.
   - PH-05: archive photos from the client set.
   - PH-06: gold "50th" drawn in Bodoni.
-  - PH-07: closed for the preview (the client's own 720p HD runway edit, credited Fashion Forte; the first 7.6s, which carry the FF logo overlay, are trimmed).
+  - PH-07: closed for the preview (the client's own 1080p runway edit, credited Fashion Forte; the first 7.7s, which carry the FF logo overlay, are trimmed).
   - PH-08: next show hidden, with a follow fallback.
   - PH-09: Facebook only.
   - PH-10: draft banner on `/privacy`.

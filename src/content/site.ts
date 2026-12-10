@@ -24,7 +24,7 @@ export const COPY = {
     sub: 'A runway for new and established Filipino designers, founded by Nardie Montoya Presa in 1977.', // F-01, F-05
     ctaPrimary: { label: 'Walk in a show', href: '#join' },
     ctaSecondary: { label: 'See the latest show', href: '#show' },
-    videoCredit: 'Video: Fabmanilaph',
+    videoCredit: 'Video: Fashion Forte',
   },
   show: {
     heading: 'Order of Show',
@@ -58,7 +58,7 @@ export const COPY = {
     closing: 'See you on the runway.',
     credits: [
       'Photography from the Fashion Forte archive, shared by the Fashion Forte team.',
-      'Runway video: Fabmanilaph. Stage photograph: John Co.',
+      'Runway video: Fashion Forte. Stage photograph: John Co.',
     ],
   },
 }

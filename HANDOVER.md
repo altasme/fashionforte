@@ -22,7 +22,7 @@
   - PH-04: milestones use a typographic panel where there is no photo.
   - PH-05: archive photos from the client set.
   - PH-06: gold "50th" drawn in Bodoni.
-  - PH-07: closed for the preview (runway video used, credited Fabmanilaph).
+  - PH-07: closed for the preview (the client's own 720p HD runway edit, credited Fashion Forte; the first 7.6s, which carry the FF logo overlay, are trimmed).
   - PH-08: next show hidden, with a follow fallback.
   - PH-09: Facebook only.
   - PH-10: draft banner on `/privacy`.
@@ -110,7 +110,7 @@
   - No eyebrow labels and no italic accent words.
   - SplitText, Flip and the desktop pin were dropped for a lighter build.
   - Hosting is Cloudflare Workers with KV instead of Pages.
-- The runway video has the "Fabmanilaph" watermark burned in. It is credited on screen. A clean, higher-resolution file from the client would look much better on desktop.
+- The cover video is the client's own HD edit (1080x1920 source), encoded at 540w for phones and 720w for desktop, muted, 34s loop. The backdrop in it reads "XXVIII", which may answer PG4 once the client confirms the series details (Q-07).
 - The "latest series" number (PG4) is not known, so the Order of Show reads "The latest series" instead of a numeral.
 - Spec §13.4 asks for `sitemap.xml`; it is skipped while the site is noindex.
 - Legacy redirect map: n/a.

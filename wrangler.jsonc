@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fashionforte-preview",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "kv_namespaces": [{ "binding": "SITE", "id": "76cbb7f268c842ba8b3fc875b5a40f7c" }]
+}

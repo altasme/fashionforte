@@ -1,0 +1,223 @@
+{
+ "look-white-walk": {
+  "src": "DSC_4577.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "look-white-detail": {
+  "src": "DSC_4602.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "look-denim-walk": {
+  "src": "_MG_7467.webp",
+  "width": 1984,
+  "height": 2976,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "look-white-trio": {
+  "src": "_MG_7356.webp",
+  "width": 2976,
+  "height": 1984,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "look-menswear": {
+  "src": "_MG_7450.webp",
+  "width": 2976,
+  "height": 1984,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "bow-flowers": {
+  "src": "DSC_4654.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "lineup": {
+  "src": "DSC_4791.webp",
+  "width": 5568,
+  "height": 3712,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "finale": {
+  "src": "_MG_0437.webp",
+  "width": 2976,
+  "height": 1984,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "models-walk": {
+  "src": "DSC_4590.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "designer-sash": {
+  "src": "DSC_8109.webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "hall-full": {
+  "src": "481092280_2007642186413570_6845577568562170523_n.webp",
+  "width": 1080,
+  "height": 810,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "hall-runway": {
+  "src": "491385233_2053182551859533_6843329706274628338_n.webp",
+  "width": 1080,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "hall-blue": {
+  "src": "715398077_2398174864026965_3392479988289694501_n.webp",
+  "width": 945,
+  "height": 740,
+  "widths": [
+   480,
+   800,
+   945
+  ]
+ },
+ "rehearsal": {
+  "src": "712963645_2397115034132948_4207222827924908473_n.webp",
+  "width": 945,
+  "height": 944,
+  "widths": [
+   480,
+   800,
+   945
+  ]
+ },
+ "stage-lineup": {
+  "src": "485359748_2026723024505486_4934918369462941624_n.webp",
+  "width": 1024,
+  "height": 768,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "founder": {
+  "src": "NARDIE PRESA 2.webp",
+  "width": 3940,
+  "height": 5740,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "founder-director": {
+  "src": "NARDIE PRESA AND AUDIE ESPINO.webp",
+  "width": 1024,
+  "height": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "programme-1983": {
+  "src": "104212073_871296373381496_6689657106647156476_n.webp",
+  "width": 541,
+  "height": 960,
+  "widths": [
+   480,
+   541
+  ]
+ },
+ "early-navy": {
+  "src": "608081622_2268653673645752_1801072955239872741_n.webp",
+  "width": 945,
+  "height": 576,
+  "widths": [
+   480,
+   800,
+   945
+  ]
+ },
+ "early-purple": {
+  "src": "481472176_2013085892535866_5358374915264057554_n.webp",
+  "width": 945,
+  "height": 700,
+  "widths": [
+   480,
+   800,
+   945
+  ]
+ },
+ "editor": {
+  "src": "VLADIMIR ESTOCADO PICTURE MARKETING PR FASHION FORTE .webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ }
+}

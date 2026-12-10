@@ -163,9 +163,9 @@
   /* Cover */
   .cover { position: relative; display: grid; min-height: calc(100svh - var(--nav-h) - var(--ribbon-h)); margin-top: calc(var(--nav-h) * -1); overflow: hidden; }
   .cover-media { grid-area: 1 / 1; position: relative; height: 58svh; min-height: 330px; background: #111; overflow: hidden; }
-  .cover-media video { filter: contrast(1.04) saturate(.95); }
+  .cover-media video { filter: contrast(1.07) saturate(.9) brightness(.97); }
   /* Film grain: hides compression and softness in phone-shot footage. Moves by transform only. */
-  .cover-grain { position: absolute; inset: -60px; z-index: 1; pointer-events: none; background: url(/images/grain.png) 0 0 / 180px 180px; opacity: .08; mix-blend-mode: overlay; animation: grain 1s steps(8) infinite; }
+  .cover-grain { position: absolute; inset: -60px; z-index: 1; pointer-events: none; background: url(/images/grain.png) 0 0 / 180px 180px; opacity: .13; mix-blend-mode: overlay; animation: grain 1s steps(8) infinite; }
   @keyframes grain { 0% { transform: translate(0,0) } 12% { transform: translate(-22px,14px) } 25% { transform: translate(18px,-26px) } 37% { transform: translate(-30px,-8px) } 50% { transform: translate(10px,28px) } 62% { transform: translate(26px,6px) } 75% { transform: translate(-12px,-30px) } 87% { transform: translate(30px,20px) } 100% { transform: translate(0,0) } }
   @media (prefers-reduced-motion: reduce) { .cover-grain { animation: none; } }
   .cover-media video, .cover-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }

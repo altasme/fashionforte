@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { ImageRef } from '../types/content'
 import { imageSet } from '../lib/images'
@@ -42,7 +43,9 @@ export function Viewer({ items, index, onIndex, onClose, label = 'Frame' }: Prop
   })
 
   const set = imageSet(item.image.id)
-  return (
+  // Rendered on <body>, outside <main>: <main> is made inert while the viewer is open,
+  // so a viewer inside it could not be clicked.
+  return createPortal(
     <div
       ref={ref}
       className="viewer"
@@ -81,5 +84,5 @@ export function Viewer({ items, index, onIndex, onClose, label = 'Frame' }: Prop
         </button>
       </div>
     </div>
-  )
+  , document.body)
 }

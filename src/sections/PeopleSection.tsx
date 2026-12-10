@@ -30,7 +30,7 @@ export function PeopleSection() {
 
         <article className="person-lead">
           <figure>
-            <div className="p-frame zoom" data-cursor="Portrait">
+            <div className="p-frame zoom" >
               <Picture image={lead.image} sizes="(min-width: 1024px) 40vw, 92vw" />
               <span className="split-half l" aria-hidden="true" />
               <span className="split-half r" aria-hidden="true" />
@@ -51,7 +51,7 @@ export function PeopleSection() {
         <div className="people-rest">
           {rest.map((p) => (
             <article key={p.id} className="person">
-              <div className="p-frame zoom" data-reveal-img data-cursor="Portrait">
+              <div className="p-frame zoom" data-reveal-img >
                 <Picture image={p.image} sizes="(min-width: 1024px) 22vw, 44vw" />
               </div>
               <div>

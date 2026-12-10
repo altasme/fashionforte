@@ -25,7 +25,7 @@
   - PH-04: chapters without a photo are typographic.
   - PH-05: archive photos from the client set.
   - PH-06: gold "50th" drawn in Bodoni.
-  - PH-07: closed for the preview (the client's own 1080p runway edit, credited Fashion Forte; the first 7.7s, which carry the FF logo overlay, are trimmed).
+  - PH-07: closed for the preview (the client’s own 1080p runway edit, credited Fashion Forte, played from its first frame).
   - PH-08: next show hidden, with a follow fallback.
   - PH-09: Facebook only.
   - PH-10: draft banner on `/privacy`.
@@ -109,7 +109,7 @@
   - No eyebrow labels and no italic accent words.
   - SplitText and GSAP pins are not used; headings split into words in markup, and the runway walk uses CSS sticky.
   - Hosting is Cloudflare Workers with KV instead of Pages.
-- The cover video is the client's own HD edit (1080x1920 source), encoded at 720w for phones and 1080w for desktop, muted, 34s loop, with a CSS film grain and light grade (`.cover-grain`).
+- The cover video is the client's own HD edit (1080x1920 source), encoded at 720w for phones and 1080w for desktop, muted, 42s loop from the first frame, with a CSS film grain and light grade (`.cover-grain`).
 - The page is long on phones (about 36,000px) because the runway walk takes several screens of scroll; under reduced motion it becomes a plain grid.
 - The intro covers the video for about 2.2s on the first visit of a session. It can be skipped, and the video plays underneath from the first paint.
 - Spec §13.4 asks for `sitemap.xml`; it is skipped while the site is noindex.

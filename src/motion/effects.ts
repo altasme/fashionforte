@@ -13,7 +13,7 @@ export function startEffects(): () => void {
     off.push(() => t.removeEventListener(type, fn as EventListener, opts))
   }
 
-  // 1. Cursor label over photographs and the video ("View", "Play").
+  // 1. A small label beside the pointer over photographs ("View"). The real pointer stays visible.
   const cursor = document.createElement('div')
   cursor.className = 'cursor'
   cursor.setAttribute('aria-hidden', 'true')
@@ -21,8 +21,8 @@ export function startEffects(): () => void {
   document.body.appendChild(cursor)
   off.push(() => cursor.remove())
   const label = cursor.firstElementChild as HTMLSpanElement
-  const cx = gsap.quickTo(cursor, 'x', { duration: 0.45, ease: 'power3' })
-  const cy = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3' })
+  const cx = gsap.quickTo(cursor, 'x', { duration: 0.12, ease: 'power2' })
+  const cy = gsap.quickTo(cursor, 'y', { duration: 0.12, ease: 'power2' })
   let shown = false
   on(window, 'pointermove', (e: PointerEvent) => {
     cx(e.clientX)
@@ -32,10 +32,10 @@ export function startEffects(): () => void {
     if (t) label.textContent = t.dataset.cursor ?? ''
     if (want !== shown) {
       shown = want
-      gsap.to(cursor, { scale: want ? 1 : 0, opacity: want ? 1 : 0, duration: 0.35, ease: 'power3.out' })
+      gsap.to(cursor, { opacity: want ? 1 : 0, duration: 0.2, ease: 'power1.out' })
     }
   }, { passive: true })
-  gsap.set(cursor, { scale: 0, opacity: 0, xPercent: -50, yPercent: -50 })
+  gsap.set(cursor, { opacity: 0 })
 
   // 2. Magnetic primary actions: they lean a few pixels toward the pointer.
   document.querySelectorAll<HTMLElement>('.btn, .pill').forEach((el) => {

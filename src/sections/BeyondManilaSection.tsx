@@ -26,7 +26,7 @@ export function BeyondManilaSection() {
         <div className="beyond">
           <article className="b-print b-item" data-reveal>
             <h3 className="b-word">{PRINT.word}</h3>
-            <div className="frame zoom" data-reveal-img data-cursor="Portrait">
+            <div className="frame zoom" data-reveal-img >
               <Picture image={PRINT.image} sizes="(min-width: 1024px) 36vw, 92vw" />
             </div>
             <p className="fcap runhead">{PRINT.imageCaption}</p>

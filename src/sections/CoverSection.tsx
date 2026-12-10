@@ -66,7 +66,7 @@ export function CoverSection() {
 
   return (
     <section ref={scope} id="top" className="cover stage" data-theme="stage" aria-labelledby="cover-title">
-      <div className="cover-media" data-cursor="Runway">
+      <div className="cover-media" >
         <video
           autoPlay
           muted

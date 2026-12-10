@@ -5,9 +5,9 @@ import { imageSet } from '../lib/images'
 import { setScrollLocked } from '../motion/lenis'
 
 type Item = { image: ImageRef; caption: string }
-type Props = { items: Item[]; index: number; onIndex: (i: number) => void; onClose: () => void }
+type Props = { items: Item[]; index: number; onIndex: (i: number) => void; onClose: () => void; label?: string }
 
-export function Viewer({ items, index, onIndex, onClose }: Props) {
+export function Viewer({ items, index, onIndex, onClose, label = 'Frame' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const startX = useRef<number | null>(null)
   const item = items[index]
@@ -48,7 +48,7 @@ export function Viewer({ items, index, onIndex, onClose }: Props) {
       className="viewer"
       role="dialog"
       aria-modal="true"
-      aria-label="Look viewer"
+      aria-label={`${label} viewer`}
       onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (startX.current === null) return
@@ -59,7 +59,7 @@ export function Viewer({ items, index, onIndex, onClose }: Props) {
     >
       <div className="viewer-bar">
         <span className="runhead num" aria-live="polite">
-          Look {String(index + 1).padStart(2, '0')} of {String(items.length).padStart(2, '0')}
+          {label} {String(index + 1).padStart(2, '0')} of {String(items.length).padStart(2, '0')}
         </span>
         <button type="button" className="icon-btn" onClick={onClose} aria-label="Close viewer">
           <X size={22} strokeWidth={1.25} aria-hidden="true" />
@@ -69,14 +69,14 @@ export function Viewer({ items, index, onIndex, onClose }: Props) {
         <img key={item.image.id} src={set.largest} alt={item.image.alt} width={set.width} height={set.height} />
       </div>
       <div className="viewer-bar">
-        <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Previous look">
+        <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label={`Previous ${label.toLowerCase()}`}>
           <ChevronLeft size={26} strokeWidth={1.25} aria-hidden="true" />
         </button>
         <div className="text-center">
           <p className="display text-[19px]">{item.caption}</p>
           {item.image.credit && <p className="runhead mt-1 text-[#a3a3a3]">Photo: {item.image.credit}</p>}
         </div>
-        <button type="button" className="icon-btn" onClick={() => step(1)} aria-label="Next look">
+        <button type="button" className="icon-btn" onClick={() => step(1)} aria-label={`Next ${label.toLowerCase()}`}>
           <ChevronRight size={26} strokeWidth={1.25} aria-hidden="true" />
         </button>
       </div>

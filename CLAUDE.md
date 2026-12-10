@@ -7,6 +7,7 @@
 > **Production domain:** to be confirmed (★G7). Preview lives on a noindex staging URL.
 > **Scope: Phase 1 = the complete static frontend, built first as a preview from public sources.** No forms that capture personal data. Newsletter, applications, RSVP, partner forms, and any CMS are Phase 2: spec reserved in §16, seams reserved as constants in §8 and §16.1.
 
+**v2.0 · 2026-12-10**: Client-approved content received (`docs/client/FashionForte_1977.md`, `docs/client/FashionForte_50_Years.md`) and the V2 content expansion brief (`docs/client/V2_content_expansion_brief.md`). These documents are class A: Q-01 to Q-07 and Q-09 are resolved, C5 (taglines) and C8 ("independent") are cleared. The page becomes nine chapters (§4.1, V2 table): Opening, Institution, People, Runway, Legacy, Beyond Manila, Archive, Your Walk Starts Here, Golden Anniversary. New: interactive effects sitewide (§10.8), a scroll-driven runway walk, a filtered photo archive, a show night guide and FAQ from the client's trivia. The competitor's second preview now uses the same client facts, so §0.1 is enforced through structure, wording and design, not through facts.
 **v1.2 · 2026-12-10**: Built from the client's own photo set and runway video. The anniversary is shown as a gold "50th" (readable at a glance) with a small "Series L" label; Roman numerals stay on the series. Typefaces changed from Cormorant Garamond + Inter (a common AI-default pairing) to Bodoni Moda (roman only, no italic accent words) + Archivo condensed, after the logo's Didone FF and condensed wordmark. No eyebrow labels above headings. Hosting moved to Cloudflare Workers (Worker + KV). Runway video used on the cover (C7 closed for the preview, credited Fabmanilaph).
 **v1.1 · 2026-12-10**: Reworked for the preview pitch. New concept ("The Programme"), new structure and headings distinct from the competitor's preview, preview built from public sources (`FashionForte_Assets_and_Facts.md`), gates split into preview gates and launch gates, history chapter rebuilt on sourced facts including the years abroad, new "Beyond Manila" chapter (Jakarta 2025), scope cut to what wins the pitch. Changes logged in Appendix C rows 27 onward.
 **v1 · 2026-12-10**: Initial locked spec, converted from the client brief prepared by ALTAVENTURES.
@@ -142,6 +143,23 @@ _(Bump + changelog line on every revision.)_
 ---
 
 ## 4. Information architecture
+
+### 4.0 V2 chapter structure (supersedes the 4.1 table)
+
+| # | Anchor | Chapter | Theme | Content |
+|---|---|---|---|---|
+| 1 | `#top` | The Opening | stage | Cover video, "50 Years of Fashion Excellence", what Fashion Forte is, founded 19 Sept 1977, 50th on 19 Sept 2027 |
+| 2 | `#about` | A Runway With a Legacy | paper | Institution: founding, Philippine Plaza, purpose, who it welcomes, home venue, what "forte" means |
+| 3 | `#people` | The People Behind the Runway | stage | Nardie Montoya Presa (founder, CEO and President), Audie Espino (director), Vladimir Estocado (URBANPage) |
+| 4 | `#show` | The Runway: Series XXVIII | paper | Scroll-driven closing walk (Ulysses King, Threads Across Sands), credits, designer's bow, curtain call, Series XXIX format |
+| 5 | `#legacy` | Fifty Years, Page by Page | stage | Chronology 1977 to 2027 from class A and P facts, with the numbered series index |
+| 6 | `#beyond-manila` | Beyond Manila | paper | Jakarta 2025, URBANPage, Top Models |
+| 7 | `#archive` | The Archive | paper | Filtered photo archive: Series XXVIII, Collections, Designers, Portraits, The room, Archive |
+| 8 | `#join` | Your Walk Starts Here | stage | "What's your forte?" chooser routing to real channels, show night guide, FAQ |
+| 9 | `#fifty` | The Golden Anniversary | stage | 50th, countdown, honour roll, taglines, follow and share |
+| 10 | `#contact` | Footer | stage | Every way to reach the team |
+
+Full-bleed photo plates sit between chapters as transitions.
 
 ### 4.1 Page structure (one page, `/`): "The Programme"
 
@@ -615,6 +633,10 @@ Animate only `transform`, `opacity`, and `clip-path`. No animated `filter: blur`
 
 ---
 
+### 10.8 Interactive effects (V2)
+
+Intro: mirrored-F curtain with a gold rule drawing between "1977" and "2027" and the headline rising, once per session, skippable by scroll or key, never blocking the photo or video (no preloader). Sitewide: a cursor label ("View", "Play") over photos on fine pointers, magnetic primary buttons, image hover zoom inside a fixed frame, parallax on plates, scroll-scrubbed runway walk, gallery filter transitions with Flip, a stage spotlight that follows the pointer on dark chapters, countdown digits that slide. Every effect is decorative: off under reduced motion, absent on touch where it needs hover, and nothing is reachable only through it.
+
 ## 11. Analytics / event map
 
 - Loads only when ★C11 IDs are set; otherwise events push to `window.dataLayer`.
@@ -917,6 +939,10 @@ Rows 1 to 26 are from v1 and still apply except where a v1.1 row below replaces 
 ---
 
 # APPENDIX D: Source audit and content verification ledger
+
+### D.0 Client-approved documents (class A, v2.0)
+
+`docs/client/FashionForte_1977.md` and `docs/client/FashionForte_50_Years.md` were supplied by Fashion Forte through Altaventures on 2026-12-10 as approved content. Facts in them are class A and may render in preview and launch. They resolve Q-01 (born 6 November 1952), Q-02 (Malate shop, 25 April 1977), Q-03 (Luzon-Visayas Ballroom), Q-04 (1988 Singapore Fashion Connection, Bamboo Gown, reported grand prize), Q-05 (United States 1990, home 25 January 2012), Q-06 in part (2015 revival with Audie and Joey Espino; "Rhapsody of Hue" is not in the client documents and stays unused), Q-07 (Series XXVIII in August 2026 with Ulysses King's Threads Across Sands and Sergio Azuaga; Series XXIX's "1 Model. 1 Designer. 1 Look."), Q-09 (taglines are Fashion Forte's own). Still open: Q-08 (scans beyond those supplied), Q-10 (Estocado's title). Series XXVIII's date, 27 August 2026, is read from the date stamp on the client's portrait booth photograph. Copy is written fresh from these facts; nothing is taken from the competitor's wording.
 
 Source of record: `FashionForte_Assets_and_Facts.md` (2026-12-10). Classes: **P** published by a credible third party or the client's own channel (usable in the preview); **A** client-confirmed (required at launch); **Q** seen only on the competitor's preview (never rendered; ask the client).
 

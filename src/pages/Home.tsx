@@ -1,13 +1,18 @@
 import { useEffect } from 'react'
 import { Head } from 'vite-react-ssg'
-import { SEO, ORG, CONTACT } from '../content/getContent'
+import { SEO, ORG, CONTACT, COPY } from '../content/getContent'
 import { PreviewRibbon } from '../components/PreviewRibbon'
 import { SiteNav } from '../components/SiteNav'
 import { CoverSection } from '../sections/CoverSection'
-import { OrderOfShowSection } from '../sections/OrderOfShowSection'
+import { AboutSection } from '../sections/AboutSection'
+import { PeopleSection } from '../sections/PeopleSection'
+import { RunwaySection } from '../sections/RunwaySection'
+import { LegacySection } from '../sections/LegacySection'
+import { GallerySection } from '../sections/GallerySection'
 import { JoinSection } from '../sections/JoinSection'
-import { ArchiveSection } from '../sections/ArchiveSection'
-import { SinceSection } from '../sections/SinceSection'
+import { Plate } from '../components/Plate'
+import { IMG } from '../content/images'
+import { startEffects } from '../motion/effects'
 import { BeyondManilaSection } from '../sections/BeyondManilaSection'
 import { FiftySection } from '../sections/FiftySection'
 import { FooterSection } from '../sections/FooterSection'
@@ -18,7 +23,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: ORG.name,
-  foundingDate: '1977',
+  foundingDate: '1977-09-19',
   founder: { '@type': 'Person', name: ORG.founder },
   sameAs: [CONTACT.facebook],
 }
@@ -38,7 +43,18 @@ export default function Home() {
       history.replaceState(null, '', href)
     }
     document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
+    const stopFx = startEffects()
+    // Measure once more when fonts and late images have settled the layout.
+    const { ScrollTrigger } = ensureGsap()
+    let t = 0
+    const refresh = () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 200) }
+    document.fonts?.ready.then(refresh)
+    window.addEventListener('load', refresh)
+    return () => {
+      document.removeEventListener('click', onClick)
+      window.removeEventListener('load', refresh)
+      stopFx()
+    }
   }, [])
 
   return (
@@ -54,18 +70,23 @@ export default function Home() {
         <link rel="preload" as="image" href="/images/runway-poster.webp" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
-      <a href="#show" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-white focus:px-4 focus:py-2 focus:text-black">
-        Skip to the latest show
+      <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-white focus:px-4 focus:py-2 focus:text-black">
+        Skip to content
       </a>
       <PreviewRibbon />
       <SiteNav />
       <main>
         <CoverSection />
-        <OrderOfShowSection />
-        <JoinSection />
-        <ArchiveSection />
-        <SinceSection />
+        <AboutSection />
+        <Plate image={IMG.stageSet} caption={COPY.plates.room.caption} line={COPY.plates.room.line} />
+        <PeopleSection />
+        <RunwaySection />
+        <LegacySection />
+        <Plate image={IMG.curtainCall2} caption={COPY.plates.bows.caption} line={COPY.plates.bows.line} />
         <BeyondManilaSection />
+        <GallerySection />
+        <Plate image={IMG.whiteTrio} caption={COPY.plates.white.caption} line={COPY.plates.white.line} />
+        <JoinSection />
         <FiftySection />
       </main>
       <FooterSection />

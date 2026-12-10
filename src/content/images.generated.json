@@ -219,5 +219,216 @@
    1200,
    1800
   ]
+ },
+ "walk-far": {
+  "src": "DSC_4586.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "walk-near": {
+  "src": "DSC_4593.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "walk-close": {
+  "src": "DSC_4603.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "bow-close": {
+  "src": "DSC_4680.webp",
+  "width": 3712,
+  "height": 5568,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "portrait-drape": {
+  "src": "DSC_7951.webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "portrait-sheer": {
+  "src": "DSC_7970.webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "portrait-trio": {
+  "src": "DSC_8033.webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "portrait-barong": {
+  "src": "DSC_8049.webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "portrait-pina": {
+  "src": "DSC_8072.webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "portrait-duo": {
+  "src": "DSC_8138.webp",
+  "width": 4016,
+  "height": 6016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "house-dark": {
+  "src": "481449656_2007640113080444_3763362455520925854_n.webp",
+  "width": 945,
+  "height": 616,
+  "widths": [
+   480,
+   800,
+   945
+  ]
+ },
+ "hall-wide": {
+  "src": "481912028_2007642199746902_2743502202939898506_n.webp",
+  "width": 1080,
+  "height": 810,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "crowd": {
+  "src": "482324093_2017540425423746_7853728796930945953_n.webp",
+  "width": 1080,
+  "height": 609,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "stage-set": {
+  "src": "IMG_7063.webp",
+  "width": 2976,
+  "height": 1984,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "cast-group": {
+  "src": "488850463_2040112906499831_2092346152008368287_n.webp",
+  "width": 945,
+  "height": 652,
+  "widths": [
+   480,
+   800,
+   945
+  ]
+ },
+ "designers-backdrop": {
+  "src": "481770098_2013860069125115_248368365338849717_n.webp",
+  "width": 1079,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1079
+  ]
+ },
+ "bouquets-group": {
+  "src": "488526122_2040112883166500_4767144659155384355_n.webp",
+  "width": 945,
+  "height": 641,
+  "widths": [
+   480,
+   800,
+   945
+  ]
+ },
+ "finale-line": {
+  "src": "491889087_2053183065192815_7678344567951430847_n.webp",
+  "width": 1080,
+  "height": 721,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "curtain-call-2": {
+  "src": "_MG_0438.webp",
+  "width": 2976,
+  "height": 1984,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "woven-gown": {
+  "src": "604722539_2263056987538754_7731507425238092475_n.webp",
+  "width": 642,
+  "height": 1154,
+  "widths": [
+   480,
+   642
+  ]
  }
 }

@@ -1,17 +1,24 @@
 import { ensureGsap, prefersReducedMotion } from './gsap'
 import { DUR, EASE } from './tokens'
 
-/** Fade-up for text and a rising-curtain clip for images, batched per scroll position. */
+/** Fade-up for text, word rises for split headings, and a rising-curtain clip for images. */
 export function revealWithin(root: HTMLElement) {
   if (prefersReducedMotion()) return
   const { gsap, ScrollTrigger } = ensureGsap()
   const texts = root.querySelectorAll<HTMLElement>('[data-reveal]')
   const imgs = root.querySelectorAll<HTMLElement>('[data-reveal-img]')
+  const heads = root.querySelectorAll<HTMLElement>('[data-split]')
   gsap.set(texts, { y: 18 })
   ScrollTrigger.batch(texts, {
     start: 'top 88%',
     once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: DUR.text, ease: EASE.editorial, stagger: 0.07 }),
+  })
+  heads.forEach((h) => {
+    gsap.fromTo(h.querySelectorAll('.w > span'), { yPercent: 105, y: 0 }, {
+      yPercent: 0, y: 0, duration: 1.1, ease: EASE.editorial, stagger: 0.06,
+      scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+    })
   })
   ScrollTrigger.batch(imgs, {
     start: 'top 90%',

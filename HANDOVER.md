@@ -110,7 +110,7 @@
   - No eyebrow labels and no italic accent words.
   - SplitText, Flip and the desktop pin were dropped for a lighter build.
   - Hosting is Cloudflare Workers with KV instead of Pages.
-- The cover video is the client's own HD edit (1080x1920 source), encoded at 540w for phones and 720w for desktop, muted, 34s loop. The backdrop in it reads "XXVIII", which may answer PG4 once the client confirms the series details (Q-07).
+- The cover video is the client's own HD edit (1080x1920 source), encoded at 720w for phones and 1080w for desktop, muted, 34s loop, with a CSS film grain and light grade (`.cover-grain`) to hide compression. The backdrop in it reads "XXVIII", which may answer PG4 once the client confirms the series details (Q-07).
 - The "latest series" number (PG4) is not known, so the Order of Show reads "The latest series" instead of a numeral.
 - Spec §13.4 asks for `sitemap.xml`; it is skipped while the site is noindex.
 - Legacy redirect map: n/a.

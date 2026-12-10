@@ -162,9 +162,14 @@
 
   /* Cover */
   .cover { position: relative; display: grid; min-height: calc(100svh - var(--nav-h) - var(--ribbon-h)); margin-top: calc(var(--nav-h) * -1); overflow: hidden; }
-  .cover-media { grid-area: 1 / 1; position: relative; height: 58svh; min-height: 330px; background: #111; }
+  .cover-media { grid-area: 1 / 1; position: relative; height: 58svh; min-height: 330px; background: #111; overflow: hidden; }
+  .cover-media video { filter: contrast(1.07) saturate(.9) brightness(.97); }
+  /* Film grain: hides compression and softness in phone-shot footage. Moves by transform only. */
+  .cover-grain { position: absolute; inset: -60px; z-index: 1; pointer-events: none; background: url(/images/grain.png) 0 0 / 180px 180px; opacity: .13; mix-blend-mode: overlay; animation: grain 1s steps(8) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0) } 12% { transform: translate(-22px,14px) } 25% { transform: translate(18px,-26px) } 37% { transform: translate(-30px,-8px) } 50% { transform: translate(10px,28px) } 62% { transform: translate(26px,6px) } 75% { transform: translate(-12px,-30px) } 87% { transform: translate(30px,20px) } 100% { transform: translate(0,0) } }
+  @media (prefers-reduced-motion: reduce) { .cover-grain { animation: none; } }
   .cover-media video, .cover-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
-  .cover-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 72%, #000 100%); }
+  .cover-media::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 72%, #000 100%); }
   .cover-credit { position: absolute; right: 10px; bottom: 58%; transform: rotate(-90deg) translateX(50%); transform-origin: right bottom; color: rgba(255,255,255,.62); font-size: 10.5px; letter-spacing: .12em; z-index: 3; white-space: nowrap; }
   .cover { grid-template-rows: auto auto; }
   .cover-copy { grid-area: 2 / 1; position: relative; z-index: 2; margin-top: -56px; padding: 0 var(--mx) clamp(28px, 6vw, 56px); }

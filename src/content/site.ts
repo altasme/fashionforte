@@ -25,6 +25,7 @@ export const COPY = {
     ctaPrimary: { label: 'Walk in a show', href: '#join' },
     ctaSecondary: { label: 'See the latest show', href: '#show' },
     videoCredit: 'Video: Fashion Forte',
+    videoLabel: 'Models walk the Fashion Forte runway in a sequence of collections',
   },
   show: {
     heading: 'Order of Show',

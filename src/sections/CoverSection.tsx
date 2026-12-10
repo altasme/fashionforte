@@ -49,11 +49,12 @@ export function CoverSection() {
           playsInline
           preload="metadata"
           poster="/images/runway-poster.webp"
-          aria-label="Models walk the runway in a white and silver Nardie Presa collection"
+          aria-label={COPY.cover.videoLabel}
         >
-          <source src="/images/runway-720.mp4" type="video/mp4" media="(min-width: 1024px)" />
+          <source src="/images/runway-1080.mp4" type="video/mp4" media="(min-width: 1024px)" />
           <source src="/images/runway.mp4" type="video/mp4" />
         </video>
+        <span className="cover-grain" aria-hidden="true" />
         <span className="cover-credit runhead">{COPY.cover.videoCredit}</span>
       </div>
       <Logo variant="mark" className="cover-mark" />

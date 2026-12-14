@@ -1,12 +1,12 @@
 # HANDOVER: Fashion Forte · Phase 1
 
 **Built by:** Altaventures Business Development Services
-**Handover date:** 2026-12-10 · **Spec version built:** v2.0 (`CLAUDE.md`)
-**Preview URL:** https://fashionforte-preview.vanamaranto1.workers.dev · **Staging:** same as preview · **Live URL:** not live: gates open · **Repo:** https://github.com/altasme/fashionforte (branch `claude/upbeat-pasteur-hn4sab`)
+**Handover date:** 2026-12-14 · **Spec version built:** v2.0 (`CLAUDE.md`)
+**Preview URL:** https://fashionforte.altasme.com (Altaventures subdomain, canonical for the pitch) · **Also served at:** https://fashionforte-preview.vanamaranto1.workers.dev · **Live URL:** not live on the client domain: gates open · **Repo:** https://github.com/altasme/fashionforte (branch `claude/upbeat-pasteur-hn4sab`)
 
 ## 1. What was delivered
 - One page, `/`, in the V2 order of spec §4.0, with full-bleed photo plates between chapters:
-  - The Opening: runway video, a detailed intro (the mirrored-F curtain, a gold rule drawn from 1977 to 2027, the headline rising; skippable by button, scroll or key; once per session) and a facts strip.
+  - The Opening: runway video, a detailed intro and a facts strip. The intro: two pleated stage drapes meet on a gold seam, each half of the vector FF draws its outline then fills in gold, 1977 and 2027 appear with a gold rule between them, then the drapes part (each carrying its F) on a warm gold light while the video settles from 1.12 to full frame. About 2.7s, skippable by button, scroll or key, once per session, absent under reduced motion.
   - A Runway With a Legacy: the institution, a "forte" dictionary entry and a facts list.
   - The People Behind the Runway: Nardie Montoya Presa (the portrait opens like the cover curtain), Audie Espino, Vladimir Estocado, and the Fashion Forte philosophy.
   - The Runway: Series XXVIII: a scroll-driven closing walk (six frames of one Ulysses King look), credits, the designer's bow, the curtain call, Series XXIX and the next show.
@@ -29,8 +29,8 @@
   - PH-08: next show hidden, with a follow fallback.
   - PH-09: Facebook only.
   - PH-10: draft banner on `/privacy`.
-  - PH-11: the client's logo file, cut to masks.
-  - PH-12: `public/og.jpg`, gold FF on black.
+  - PH-11: the client's raster logo traced to vector paths (`src/components/brandPaths.ts`, `public/images/brand/ff-mark.svg`, `ff-logo.svg`). The raster sources are kept in `docs/brand-sources/`. Replace the paths with the official vector at G1.
+  - PH-12: `public/og.jpg` (1200x630): gold vector FF, "50 Years of Fashion Excellence", 1977 · 2027 and the 50th date beside three runway frames from the client's video. Favicons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, 192 and 512 icons) and `site.webmanifest` are drawn from the same vector mark.
   - PH-13: ribbon visible.
 
 ## 2. Run & deploy
@@ -39,6 +39,8 @@
   - The Worker serves pages and supports Range requests (Safari needs them for video).
   - It sends `X-Robots-Tag: noindex` and the security headers.
   - KV is used instead of Workers static assets because asset upload failed through this build environment's proxy. On a normal machine either approach works.
+- Domains: `wrangler.jsonc` attaches the custom domain `fashionforte.altasme.com` (zone altasme.com) and keeps the workers.dev URL. At launch, add the client domain as a second `custom_domain` route and change `SEO.siteUrl` in `src/content/site.ts`, which drives the canonical link, `og:url`, `og:image` and the JSON-LD.
+- Head order: `vite.config.ts` moves `charset` and `viewport` to the top of each prerendered page.
 - Env var names (values in Cloudflare only): VITE_META_PIXEL_ID, VITE_GA4_ID (neither is set)
 
 ## 3. Where to edit content
@@ -80,7 +82,7 @@
   - C12: privacy contact is draft.
 
 ## 6. Launch-integrity status
-- [ ] ★G1 logo received: the client's raster logo is used; a vector file is still needed.
+- [ ] ★G1 logo received: the client's raster logo, traced to vector for the preview; the official vector file is still needed.
 - [ ] ★G2 founding date and countdown target confirmed: 19 Sept 1977, from the brief.
 - [ ] ★G3 photography minimum met with rights: 41 client photos used, 0 with a recorded permission.
 - [ ] ★G4 founder bio approved: n/a yet.
@@ -93,9 +95,11 @@
 - Remaining placeholders: PH-01 to PH-06 and PH-08 to PH-13.
 
 ## 7. Quality results
-- Build: TypeScript clean. GSAP Flip added for the archive filter. The Impeccable detector finds no anti-patterns; it reports only advisory "off the documented ramp" notes about sizes and greys.
-- Lighthouse mobile: not run yet. Test devices: headless Chromium at 390x844 and 1440x900, motion on and reduced; chooser, filters and viewer clicked through. No real phone tested yet. No console errors on the live site.
-- Screen readers tested: none yet.
+- Build: TypeScript clean. The Impeccable detector finds no anti-patterns; it reports only advisory "off the documented ramp" notes about sizes and greys.
+- Lighthouse mobile (production build, simulated 4G, 2026-12-14, two runs): Performance 96 · Accessibility 100 · Best Practices 100 · SEO 69. LCP 2.0s · TBT 190 to 200ms · CLS 0. SEO is below 95 only because the preview is deliberately noindex (`robots.txt` and the meta tag); it rises once the launch build allows indexing.
+- axe-core (WCAG 2.0 to 2.2 A and AA, plus best practice): 0 violations on `/` at 390 and 1440, `/privacy` and the 404 page.
+- Test devices: headless Chromium at 390x844 and 1440x900, motion on and reduced; chooser, filters and every viewer opener clicked through (open, next, close). No real phone tested yet. No console errors on the live site.
+- Screen readers tested: none yet (automated checks only).
 - Countdown tests: not yet run at the edge instants.
 
 ## 8. Analytics

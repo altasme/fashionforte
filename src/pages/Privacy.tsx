@@ -6,8 +6,8 @@ export default function Privacy() {
   return (
     <div className="paper min-h-screen">
       <Head><title>Privacy · Fashion Forte</title></Head>
-      <div className="ribbon">Draft notice for Fashion Forte to approve. Not yet in force.</div>
-      <div className="wrap max-w-[860px] py-20">
+      <aside className="ribbon" aria-label="Draft notice">Draft notice for Fashion Forte to approve. Not yet in force.</aside>
+      <main className="wrap max-w-[860px] py-20">
         <a href="/" aria-label="Fashion Forte home"><Logo variant="logo" className="h-[72px] text-black" /></a>
         <h1 className="display h2 mt-14">Privacy</h1>
         <div className="measure mt-10 space-y-6">
@@ -20,7 +20,7 @@ export default function Privacy() {
           <p>Write to <a className="underline underline-offset-4" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
           <p><a className="tlink" href="/">Back to the runway</a></p>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

@@ -26,19 +26,25 @@ export function CoverSection() {
         // together, then the drapes part (each carrying half of the F) and light spills
         // through the gap onto the runway video.
         const L = q('.c-l')[0], R = q('.c-r')[0]
+        // Each F is drawn as a fine gold outline first, then filled, like ink on a programme.
+        const paths = Array.from(root.querySelectorAll<SVGPathElement>('.curtain .logo-svg path'))
+        paths.forEach((p) => {
+          const len = p.getTotalLength()
+          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, fillOpacity: 0 })
+        })
         tl.fromTo(q('.c-edge'), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: 'power3.inOut' }, 0)
-          .fromTo(q('.c-l .c-logo'), { x: -36, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9 }, 0.2)
-          .fromTo(q('.c-r .c-logo'), { x: 36, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9 }, 0.2)
-          .fromTo(q('.intro-years span'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 }, 0.5)
-          .fromTo(q('.intro-rule'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: EASE.curtain }, 0.55)
-          .to(q('.intro-years'), { opacity: 0, duration: 0.25, ease: 'power1.in' }, 1.2)
-          .to(q('.c-glow'), { opacity: 1, duration: 0.3, ease: 'power1.out' }, 1.22)
-          .to([L, R], { xPercent: (i) => (i === 0 ? -101 : 101), duration: 1.15, ease: EASE.curtain }, 1.3)
-          .to(q('.c-l .c-logo'), { x: -40, duration: 1.15, ease: EASE.curtain }, 1.3)
-          .to(q('.c-r .c-logo'), { x: 40, duration: 1.15, ease: EASE.curtain }, 1.3)
-          .to(q('.c-folds'), { backgroundPositionX: (i) => (i === 0 ? '-60px' : '60px'), duration: 1.15, ease: EASE.curtain }, 1.3)
-          .to(q('.c-glow'), { opacity: 0, scaleX: 3, duration: 1.1, ease: 'power2.out' }, 1.45)
-          .fromTo(q('.cover-media video'), { scale: 1.12 }, { scale: 1, duration: 1.9, ease: EASE.editorial }, 1.3)
+          .to(paths, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut' }, 0.1)
+          .to(paths, { fillOpacity: 1, strokeOpacity: 0, duration: 0.5, ease: 'power1.out' }, 0.9)
+          .fromTo(q('.intro-years span'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 }, 0.75)
+          .fromTo(q('.intro-rule'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: EASE.curtain }, 0.8)
+          .to(q('.intro-years'), { opacity: 0, duration: 0.25, ease: 'power1.in' }, 1.45)
+          .to(q('.c-glow'), { opacity: 1, duration: 0.3, ease: 'power1.out' }, 1.47)
+          .to([L, R], { xPercent: (i) => (i === 0 ? -101 : 101), duration: 1.15, ease: EASE.curtain }, 1.55)
+          .to(q('.c-l .c-logo'), { x: -40, duration: 1.15, ease: EASE.curtain }, 1.55)
+          .to(q('.c-r .c-logo'), { x: 40, duration: 1.15, ease: EASE.curtain }, 1.55)
+          .to(q('.c-folds'), { backgroundPositionX: (i) => (i === 0 ? '-60px' : '60px'), duration: 1.15, ease: EASE.curtain }, 1.55)
+          .to(q('.c-glow'), { opacity: 0, scaleX: 3, duration: 1.1, ease: 'power2.out' }, 1.7)
+          .fromTo(q('.cover-media video'), { scale: 1.12 }, { scale: 1, duration: 1.9, ease: EASE.editorial }, 1.55)
       } else {
         gsap.set(q('.curtain'), { display: 'none' })
       }

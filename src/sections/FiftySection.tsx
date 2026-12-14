@@ -36,7 +36,7 @@ export function FiftySection() {
     gsap.timeline({ scrollTrigger: { trigger: text, start: 'top 80%', once: true } })
       .to(text, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' })
       .to(text, { fill: '#c9a85b', duration: 0.8, ease: 'power1.out' }, '-=0.35')
-    gsap.fromTo(scope.current!.querySelectorAll('.tag-line'), { opacity: 0.18 }, {
+    gsap.fromTo(scope.current!.querySelectorAll('.tag-line'), { opacity: 0.45 }, {
       opacity: 1, stagger: 0.5, ease: 'none',
       scrollTrigger: { trigger: scope.current!.querySelector('.tagline'), start: 'top 80%', end: 'bottom 45%', scrub: true },
     })
@@ -83,8 +83,8 @@ export function FiftySection() {
           <CtaLink id="fifty-follow" variant="link" cta={CTA.fiftyFollow} />
         </div>
 
-        <p className="tagline display" aria-label={f.tagline.join(' ')}>
-          {f.tagline.map((l) => <span key={l} className="tag-line" aria-hidden="true">{l}</span>)}
+        <p className="tagline display">
+          {f.tagline.map((l) => <span key={l} className="tag-line">{l} </span>)}
         </p>
         <p className="philosophy" data-reveal>{f.philosophy}</p>
 

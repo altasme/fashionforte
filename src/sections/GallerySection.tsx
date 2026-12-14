@@ -63,7 +63,7 @@ export function GallerySection() {
         <ul className="g-grid">
           {shown.map((g, i) => (
             <li key={g.image.id} className="g-item" data-flip-id={g.image.id}>
-              <button type="button" className="g-btn" data-cursor="View" onClick={() => { setViewer(i); track('viewer_open', { look: g.image.id }) }} aria-label={`Open photograph: ${g.caption}`}>
+              <button type="button" className="g-btn" data-cursor="View" onClick={() => { setViewer(i); track('viewer_open', { look: g.image.id }) }} aria-label={[g.caption, g.label].filter(Boolean).join(' ')}>
                 <div className="frame zoom">
                   <Picture image={g.image} sizes="(min-width: 1280px) 24vw, (min-width: 768px) 32vw, 46vw" />
                 </div>

@@ -132,5 +132,7 @@ export const SEO = {
   title: 'Fashion Forte · 50 years of the runway, 1977 to 2027',
   description:
     'Fashion Forte, the runway founded by Nardie Montoya Presa on 19 September 1977 for new and established Filipino designers, turns fifty in 2027. Its people, its shows and its fifty years.',
+  siteUrl: 'https://fashionforte.altasme.com', // staging on the Altaventures subdomain; becomes the client domain at G7
   ogImage: '/og.jpg',
+  ogImageAlt: 'Fashion Forte, 50 Years of Fashion Excellence, 1977 to 2027: the gold mirrored-F mark beside three runway looks.',
 }

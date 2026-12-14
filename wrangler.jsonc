@@ -5,5 +5,6 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [{ "pattern": "fashionforte.altasme.com", "custom_domain": true }],
   "kv_namespaces": [{ "binding": "SITE", "id": "76cbb7f268c842ba8b3fc875b5a40f7c" }]
 }

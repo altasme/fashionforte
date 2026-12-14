@@ -31,17 +31,6 @@ export type SeriesEntry = {
   published: boolean
 }
 
-export type Milestone = {
-  id: string
-  yearLabel: string
-  title: string
-  text: string
-  images: { image: ImageRef; caption: string }[]
-  emphasis?: boolean
-  source: string
-  verification: Verification
-}
-
 export type Credit = { role: string; name: string }
 
 export type Era = {

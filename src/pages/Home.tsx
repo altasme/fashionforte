@@ -23,6 +23,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: ORG.name,
+  url: `${SEO.siteUrl}/`,
+  logo: `${SEO.siteUrl}/images/brand/ff-mark.svg`,
   foundingDate: '1977-09-19',
   founder: { '@type': 'Person', name: ORG.founder },
   sameAs: [CONTACT.facebook],
@@ -64,10 +66,20 @@ export default function Home() {
         <meta name="description" content={SEO.description} />
         <meta property="og:title" content={SEO.title} />
         <meta property="og:description" content={SEO.description} />
-        <meta property="og:image" content={SEO.ogImage} />
+        <link rel="canonical" href={`${SEO.siteUrl}/`} />
+        <meta property="og:site_name" content="Fashion Forte" />
+        <meta property="og:url" content={`${SEO.siteUrl}/`} />
+        <meta property="og:image" content={`${SEO.siteUrl}${SEO.ogImage}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={SEO.ogImageAlt} />
         <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_PH" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="preload" as="image" href="/images/runway-poster.webp" />
+        <meta name="twitter:title" content={SEO.title} />
+        <meta name="twitter:description" content={SEO.description} />
+        <meta name="twitter:image" content={`${SEO.siteUrl}${SEO.ogImage}`} />
+        <link rel="preload" as="image" href="/images/runway-poster.webp" fetchPriority="high" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-white focus:px-4 focus:py-2 focus:text-black">

@@ -11,7 +11,7 @@ export function PreviewRibbon() {
   }, [])
   if (SITE_MODE !== 'preview' || hidden) return null
   return (
-    <div className="ribbon" role="note">
+    <aside className="ribbon" aria-label="Preview notice">
       {COPY.ribbon}
       <button
         type="button"
@@ -23,6 +23,6 @@ export function PreviewRibbon() {
       >
         <X size={14} strokeWidth={1.5} aria-hidden="true" />
       </button>
-    </div>
+    </aside>
   )
 }

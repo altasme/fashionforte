@@ -85,13 +85,8 @@
   .h2 { font-size: clamp(44px, 7.2vw, 112px); }
   .h2-sm { font-size: clamp(36px, 5vw, 76px); }
 
-  /* Logo, coloured through its own alpha */
-  .logo-mask {
-    display: block;
-    background: currentColor;
-    -webkit-mask: var(--src) center / contain no-repeat;
-    mask: var(--src) center / contain no-repeat;
-  }
+  /* Logo: inline SVG traced from the client mark (brandPaths.ts), coloured by currentColor */
+  .logo-svg { display: block; width: auto; flex: none; }
 
   /* Actions */
   .btn {
@@ -202,7 +197,8 @@
   .c-edge { position: absolute; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, rgba(201,168,91,0), var(--gold) 18%, var(--gold) 82%, rgba(201,168,91,0)); transform-origin: 50% 50%; }
   .c-l .c-edge { right: 0; } .c-r .c-edge { left: 0; }
   .c-logo { position: relative; display: block; }
-  .curtain .logo-mask { height: min(38vh, 60vw); color: var(--gold); }
+  .curtain .logo-svg { height: min(38vh, 60vw); color: var(--gold); overflow: visible; }
+  .curtain .logo-svg path { stroke: var(--gold); stroke-width: 1.1; stroke-linejoin: round; }
   .c-glow { position: absolute; z-index: 1; left: 50%; top: 0; bottom: 0; width: 40vw; margin-left: -20vw; opacity: 0; background: radial-gradient(ellipse 22% 70% at 50% 50%, rgba(232,206,140,.55), rgba(201,168,91,.12) 45%, rgba(0,0,0,0) 75%); }
   html:not(.motion) .curtain { display: none; }
 
@@ -400,7 +396,7 @@
   @media (min-width: 1024px) {
     .legacy-grid { display: grid; grid-template-columns: 150px 1fr; gap: 5%; }
     .rail { display: flex; flex-direction: column; gap: 2px; position: sticky; top: calc(var(--nav-h) + 40px); align-self: start; }
-    .rail a { color: #6f6f6f; padding: 6px 0 6px 14px; border-left: 1px solid var(--stage-rule); transition: color .3s var(--ease), border-color .3s var(--ease); }
+    .rail a { color: var(--gray-dark); padding: 6px 0 6px 14px; border-left: 1px solid var(--stage-rule); transition: color .3s var(--ease), border-color .3s var(--ease); }
     .rail a:hover { color: var(--white); }
     .rail a[data-on] { color: var(--gold); border-left-color: var(--gold); }
     .era { grid-template-columns: 4fr 7fr; gap: 5%; padding: 64px 0 72px; }

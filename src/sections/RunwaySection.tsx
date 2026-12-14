@@ -98,13 +98,13 @@ export function RunwaySection() {
 
       <div className="wrap bows">
         <figure className="bow-1">
-          <button type="button" className="frame zoom block w-full" data-reveal-img data-cursor="View" onClick={() => open(show.walk.length)} aria-label={`Open: ${COPY.show.bowCaption}`}>
+          <button type="button" className="frame zoom block w-full" data-reveal-img data-cursor="View" onClick={() => open(show.walk.length)} aria-label={`${COPY.show.bowCaption}, open photograph`}>
             <Picture image={show.bow} sizes="(min-width: 1024px) 30vw, 70vw" />
           </button>
           <figcaption className="runhead fcap">{COPY.show.bowCaption}</figcaption>
         </figure>
         <figure className="bow-2">
-          <button type="button" className="frame zoom block w-full" data-reveal-img data-cursor="View" onClick={() => open(show.walk.length + 1)} aria-label={`Open: ${COPY.show.curtainCaption}`}>
+          <button type="button" className="frame zoom block w-full" data-reveal-img data-cursor="View" onClick={() => open(show.walk.length + 1)} aria-label={`${COPY.show.curtainCaption}, open photograph`}>
             <Picture image={show.curtainCall} sizes="(min-width: 1024px) 58vw, 92vw" />
           </button>
           <figcaption className="runhead fcap">{COPY.show.curtainCaption} · Series {show.numeral}</figcaption>

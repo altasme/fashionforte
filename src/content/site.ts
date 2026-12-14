@@ -20,7 +20,6 @@ export const NAV = [
 ]
 
 export const COPY = {
-  ribbon: 'Preview prepared for Fashion Forte by Altaventures',
   cover: {
     headline: ['50 Years', 'of Fashion', 'Excellence'], // client line
     sub: 'Founded by Nardie Montoya Presa on 19 September 1977, Fashion Forte gives Filipino designers, new and established, a hotel runway of their own. In 2027 it turns fifty.', // CL

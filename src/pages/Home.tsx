@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Head } from 'vite-react-ssg'
 import { SEO, ORG, CONTACT, COPY } from '../content/getContent'
-import { PreviewRibbon } from '../components/PreviewRibbon'
 import { SiteNav } from '../components/SiteNav'
 import { CoverSection } from '../sections/CoverSection'
 import { AboutSection } from '../sections/AboutSection'
@@ -85,7 +84,6 @@ export default function Home() {
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-white focus:px-4 focus:py-2 focus:text-black">
         Skip to content
       </a>
-      <PreviewRibbon />
       <SiteNav />
       <main>
         <CoverSection />

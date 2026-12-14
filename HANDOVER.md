@@ -31,7 +31,7 @@
   - PH-10: draft banner on `/privacy`.
   - PH-11: the client's raster logo traced to vector paths (`src/components/brandPaths.ts`, `public/images/brand/ff-mark.svg`, `ff-logo.svg`). The raster sources are kept in `docs/brand-sources/`. Replace the paths with the official vector at G1.
   - PH-12: `public/og.jpg` (1200x630): gold vector FF, "50 Years of Fashion Excellence", 1977 · 2027 and the 50th date beside three runway frames from the client's video. Favicons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, 192 and 512 icons) and `site.webmanifest` are drawn from the same vector mark.
-  - PH-13: ribbon visible.
+  - PH-13: ribbon removed on 2026-12-14 at Altaventures' request; the preview stays noindex.
 
 ## 2. Run & deploy
 - Install `npm install` · Dev `npm run dev` · Build `npm run build` · Preview `npm run preview`
@@ -92,7 +92,7 @@
 - [x] Appendix D trace check run on 2026-12-10 (class A from the client documents, class P from the ledger).
 - [x] Dash audit and competitor-signature sweep run on 2026-12-10. Banned-word sweep run on 2026-12-10.
 - [ ] Reference fidelity sign-off: n/a (we do not follow the competitor reference).
-- Remaining placeholders: PH-01 to PH-06 and PH-08 to PH-13.
+- Remaining placeholders: PH-01 to PH-06 and PH-08 to PH-12.
 
 ## 7. Quality results
 - Build: TypeScript clean. The Impeccable detector finds no anti-patterns; it reports only advisory "off the documented ramp" notes about sizes and greys.
@@ -117,6 +117,7 @@
 - The page is long on phones (about 36,000px) because the runway walk takes several screens of scroll; under reduced motion it becomes a plain grid.
 - The intro covers the video for about 2.2s on the first visit of a session. It can be skipped, and the video plays underneath from the first paint.
 - Spec §13.4 asks for `sitemap.xml`; it is skipped while the site is noindex.
+- The preview ribbon (spec ★PG5, PH-13) was removed on 2026-12-14 at Altaventures' request. The preview remains hidden from search engines (`X-Robots-Tag`, robots meta and `robots.txt`); the pitch message (Appendix B.1) is now the only disclosure that this is a preview.
 - Legacy redirect map: n/a.
 
 ## 10. Recommended next steps (plain language for Fashion Forte)

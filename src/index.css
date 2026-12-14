@@ -25,7 +25,6 @@
   --mx: clamp(20px, 5vw, 80px);
   --pad: clamp(88px, 12vw, 184px);
   --nav-h: 64px;
-  --ribbon-h: 28px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -115,7 +114,7 @@
 
   /* Ribbon + nav */
   .ribbon {
-    height: var(--ribbon-h); display: flex; align-items: center; justify-content: center; gap: 10px;
+    height: 28px; display: flex; align-items: center; justify-content: center; gap: 10px;
     background: var(--charcoal); color: var(--mute-stage); font-size: 12px; letter-spacing: 0.02em; padding-inline: 40px; position: relative; z-index: 60;
     text-align: center;
   }
@@ -156,7 +155,7 @@
   .menu-close { position: absolute; top: 0; right: var(--mx); height: var(--nav-h); }
 
   /* Cover */
-  .cover { position: relative; display: grid; min-height: calc(100svh - var(--nav-h) - var(--ribbon-h)); margin-top: calc(var(--nav-h) * -1); overflow: hidden; }
+  .cover { position: relative; display: grid; min-height: calc(100svh - var(--nav-h)); margin-top: calc(var(--nav-h) * -1); overflow: hidden; }
   .cover-media { grid-area: 1 / 1; position: relative; height: 58svh; min-height: 330px; background: #111; overflow: hidden; }
   .cover-media video { filter: contrast(1.07) saturate(.9) brightness(.97); }
   /* Film grain: hides compression and softness in phone-shot footage. Moves by transform only. */
@@ -178,7 +177,7 @@
   @media (max-height: 720px) and (max-width: 1023px) { .cover h1 { margin-bottom: 12px; } .cover-sub { font-size: 15px; line-height: 1.5; margin-bottom: 16px; } }
   @media (min-width: 640px) { .cover-actions .btn { flex: 0 0 auto; } }
   @media (min-width: 1024px) {
-    .cover { grid-template-columns: 5fr 7fr; grid-template-rows: 1fr; margin-top: 0; min-height: calc(100svh - var(--nav-h) - var(--ribbon-h)); }
+    .cover { grid-template-columns: 5fr 7fr; grid-template-rows: 1fr; margin-top: 0; min-height: calc(100svh - var(--nav-h)); }
     .cover-media { grid-area: 1 / 2; height: auto; min-height: 0; }
     .cover-media::after { background: linear-gradient(to right, #000 0%, rgba(0,0,0,0) 22%); }
     .cover-copy { grid-area: 1 / 1; align-self: center; margin-top: 0; padding: 48px var(--mx); }
